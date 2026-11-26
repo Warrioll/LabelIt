@@ -68,15 +68,26 @@ class DatasetImage:
          self.imageClasses.remove(imageClass)
 
     def getBoxesDataForYOLO(self) ->list[str]:
-        w, h = self.getImageSize()
+        wImg, hImg = self.getImageSize()
         lines=[]
         for box in self.boxes:
-              data=box.getBoxDataForYOLO()
-              lines.append(f'{str(data[0])} {str(data[1]/w)} {str(data[2]/h)} {str(data[3]/w)} {str(data[4]/h)}')
+            classId, cX, cY, w, h=box.getBoxDataForYOLO()
+            lt=[(cX-w/2)/wImg, (cY-h/2)/hImg]
+            pb=[(cX+w/2)/wImg, (cY+h/2)/hImg]
+            if lt[0]<0: lt[0]=0
+            if lt[1]<0: lt[1]=0
+            if pb[0]>1: pb[0]=1
+            if pb[1]>1: pb[1]=1 
+
+            nW=pb[0]-lt[0]
+            nH=pb[1]-lt[1]
+                 
+
+            lines.append(f'{str(classId)} {str(lt[0]+nW/2)} {str(lt[1]+nH/2)} {str(nW)} {str(nH)}')
         return lines
 
     def getImageRecognitionDataForJSON(self)->dict:
-        annotations=[]
+        annotations=[] 
         for i in range(len(self.imageClasses)):
               annotations.append(self.imageClasses[i].className)
         return {
