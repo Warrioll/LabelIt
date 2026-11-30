@@ -16,6 +16,7 @@ def workspacePage():
     if len(state.files)==0:
         ui.navigate.to('/')
         return 
+    state.files.sort(key=lambda f: f.name)
 
     # tu był oui. add-head html
 

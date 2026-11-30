@@ -42,7 +42,7 @@ class DatasetImage:
     def getPIL(self)-> Image:
         return Image.open(BytesIO(self.imgBytes))
     
-    def getThumbnail(self, size: tuple[int, int] = (256, 160)) -> Image.Image:
+    def getThumbnail(self, size: tuple[int, int] = (128, 80)) -> Image.Image:
         with Image.open(BytesIO(self.imgBytes)) as img:
             img.thumbnail(size)
             return img.copy()
